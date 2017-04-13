@@ -15,7 +15,7 @@
 
 - GET `/api/user/id/:id/private`
   - Request:
-    - `Authorization: Bearer cn389ncoiwuencr`
+    - `Authorization: Bearer <jwt_token>`
   - Response:
 ```json
 {
