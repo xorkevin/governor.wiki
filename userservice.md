@@ -1,6 +1,6 @@
 # User Service
 
-- GET `/api/user/id/:id`
+- GET `/api/u/user/:id`
   - Request:
   - Response:
 ```json
@@ -13,7 +13,7 @@
 }
 ```
 
-- GET `/api/user/id/:id/private`
+- GET `/api/u/user/:id/private`
   - Request:
     - `Authorization: Bearer <jwt_token>`
   - Response:
@@ -24,5 +24,20 @@
   "info": {
     "creationTime": "<unixnanotime>"
   }
+}
+```
+
+- POST `/api/u/auth/login`
+  - Request:
+```json
+{
+  "username": "<username>",
+  "password": "<password>"
+}
+```
+  - Response:
+```json
+{
+  "jwtToken": "<jwt_token>"
 }
 ```
