@@ -6,19 +6,19 @@
   {
     "username": "<username for admin>",
     "password": "<password for admin>",
-		"email": "<email of admin>",
-		"first_name": "<first name>",
-		"last_name": "<last name>",
-		"orgname": "<organization name>"
+	  "email": "<email of admin>",
+	  "first_name": "<first name>",
+	  "last_name": "<last name>",
+	  "orgname": "<organization name>"
   }
   ```
   - Response, Status `201`
   ```json
   {
     "username": "<username>",
-		"first_name": "<first name>",
-		"last_name": "<last name>",
-		"version": "<version string>",
-		"orgname": "<organization name>"
+	  "first_name": "<first name>",
+	  "last_name": "<last name>",
+	  "version": "<version string>",
+	  "orgname": "<organization name>"
   }
   ```
