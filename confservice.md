@@ -2,7 +2,7 @@
 
 - `POST /api/conf/setup`
   - Request
-  ```json
+```json
 {
   "username": "<username for admin>",
   "password": "<password for admin>",
@@ -11,9 +11,9 @@
   "last_name": "<last name>",
   "orgname": "<organization name>"
 }
-  ```
+```
   - Response, Status `201`
-  ```json
+```json
 {
   "username": "<username>",
   "first_name": "<first name>",
@@ -21,4 +21,4 @@
   "version": "<version string>",
   "orgname": "<organization name>"
 }
-  ```
+```

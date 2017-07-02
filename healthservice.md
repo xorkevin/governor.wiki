@@ -1,7 +1,7 @@
 # Governor Health Service
 - `GET /api/healthz/check`
   - Response: Status `200`
-  ```json
+```json
 {
   "time": "<date string>",
   "errs": [
@@ -13,15 +13,15 @@
     }
   ]
 }
-  ```
+```
 - `GET /api/healthz/version`
   - Response: Status `200`
-  ```
+```
 "<version string>"
-  ```
+```
 - `GET /api/healthz/ping`
   - logs the request
   - Response: Status `200`
-  ```
+```
 "Pong"
-  ```
+```
