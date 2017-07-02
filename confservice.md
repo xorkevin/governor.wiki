@@ -1,7 +1,7 @@
 # Conf Service
 
-- `POST /api/conf/setup`
-  - Request
+#### `POST /api/conf/setup`
+- Request
 ```json
 {
   "username": "<username for admin>",
@@ -12,7 +12,7 @@
   "orgname": "<organization name>"
 }
 ```
-  - Response, Status `201`
+- Response, Status `201`
 ```json
 {
   "username": "<username>",
