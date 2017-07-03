@@ -6,10 +6,10 @@
 ```json
 {
   "username": "<username>",
-	"password": "<password>",
-	"email": "<email>",
-	"first_name": "<first name>",
-	"last_name": "<last name>"
+  "password": "<password>",
+  "email": "<email>",
+  "first_name": "<first name>",
+  "last_name": "<last name>"
 }
 ```
 - Response: Status `201`
@@ -61,10 +61,10 @@
 ```json
 {
   "username": "<username>",
-	"auth_tags": "<auth tags>",
-	"first_name": "<first name>",
-	"last_name": "<last name>",
-	"creation_time": "<user creation time>"
+  "auth_tags": "<auth tags>",
+  "first_name": "<first name>",
+  "last_name": "<last name>",
+  "creation_time": "<user creation time>"
 }
 ```
 
