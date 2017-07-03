@@ -1,5 +1,8 @@
 # User Service
 
+
+### New user
+
 #### `POST /api/u/user`
 - Stores a new user in cache and sends an email to await confirmation
 - Request:
@@ -36,6 +39,9 @@
 }
 ```
 
+
+### Forgot password
+
 #### `POST /api/u/user/password/forgot`
 - Sends an email with a password reset key
 - Request:
@@ -55,6 +61,9 @@
 }
 ```
 - Response: Status `204`
+
+
+### Get user
 
 #### `GET /api/u/user/id/:id"`
 - Response: Status `200`
@@ -84,9 +93,33 @@
 }
 ```
 
+
+### Get sessions
+
 #### `GET /api/u/user/id/:id/sessions`
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
+- Response: Status `200`
+```json
+{
+  "active_sessions": [
+    {
+      "userid": "<userid>",
+      "session_id": "<sesssion id>",
+      "time": "<session login time>",
+      "ip": "<login ip>",
+      "user_agent": "<user agent string>"
+    }
+  ]
+}
+```
 
 #### `DELETE /api/u/user/id/:id/sessions`
+- Request:
+```json
+
+```
+- Response: Status `204`
 
 #### `PATCH /api/u/user/id/:id/rank`
 
