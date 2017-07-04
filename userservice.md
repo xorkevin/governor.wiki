@@ -207,3 +207,20 @@
 }
 ```
 - Response: Status `204`
+
+
+### Debug routes
+
+#### `GET /api/u/user/name/:username/debug`
+- Response: Status `200`
+```json
+{
+  "username": "<username>",
+  "auth_tags": "<auth tags>",
+  "first_name": "<first name>",
+  "last_name": "<last name>",
+  "creation_time": "<user creation time>",
+  "userid": "<userid>",
+	"email": "<email>"
+}
+```
