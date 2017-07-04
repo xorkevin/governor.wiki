@@ -97,6 +97,7 @@
 ### Get sessions
 
 #### `GET /api/u/user/id/:id/sessions`
+- gets all refresh token sessions
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
 - Response: Status `200`
@@ -115,33 +116,82 @@
 ```
 
 #### `DELETE /api/u/user/id/:id/sessions`
+- deletes the specified sessions from the cache
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
 - Request:
 ```json
+{
+  "session_ids": ["<session id>"]
+}
+```
+- Response: Status `204`
 
+
+### Edit user
+
+#### `PUT /api/u/user/id/:id`
+- updates the user
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Request:
+```json
+{
+  "username": "<username>",
+  "first_name": "<first name>",
+  "last_name": "<last name>"
+}
+```
+- Response: Status `204`
+
+#### `PUT /api/u/user/id/:id/email`
+- updates the user email
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Request:
+```json
+{
+  "email": "<email>",
+  "password": "<password>"
+}
+```
+- Response: Status `204`
+
+#### `PUT /api/u/user/id/:id/password`
+- updates the user password
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Request:
+```json
+{
+  "new_password": "<new password>",
+  "old_password": "<old password>"
+}
 ```
 - Response: Status `204`
 
 #### `PATCH /api/u/user/id/:id/rank`
-
-#### `PUT /api/u/user/id/:id`
-
-#### `PUT /api/u/user/id/:id/email`
-
-#### `PUT /api/u/user/id/:id/password`
-
-#### `DELETE /api/u/user/id/:id`
-
-- POST `/api/u/auth/login`
-  - Request:
+- updates the user rank
+- Header: `Authorization: Bearer <access token>`
+- Request:
 ```json
 {
+  "add": "<comma separated rank values>",
+  "remove": "<comma separated rank values>"
+}
+```
+- Response: Status `204`
+
+#### `DELETE /api/u/user/id/:id`
+- deletes the user and all sessions from cache
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
+- Request:
+```json
+{
+  "userid": "<userid>",
   "username": "<username>",
   "password": "<password>"
 }
 ```
-  - Response:
-```json
-{
-  "jwtToken": "<jwt_token>"
-}
-```
+- Response: Status `204`
