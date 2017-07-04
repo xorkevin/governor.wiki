@@ -16,6 +16,9 @@
 }
 ```
 
+
+### Debug methods
+
 #### `GET /api/healthz/version`
 - Response: Status `200`
 ```

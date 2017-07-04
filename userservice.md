@@ -77,6 +77,18 @@
 }
 ```
 
+#### `GET /api/u/user/name/:username"`
+- Response: Status `200`
+```json
+{
+  "username": "<username>",
+  "auth_tags": "<auth tags>",
+  "first_name": "<first name>",
+  "last_name": "<last name>",
+  "creation_time": "<user creation time>"
+}
+```
+
 #### `GET /api/u/user/id/:id/private`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner or admin
