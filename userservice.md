@@ -101,7 +101,7 @@
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
   "userid": "<userid>",
-	"email": "<email>"
+  "email": "<email>"
 }
 ```
 
@@ -221,6 +221,6 @@
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
   "userid": "<userid>",
-	"email": "<email>"
+  "email": "<email>"
 }
 ```
