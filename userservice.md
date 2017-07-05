@@ -1,5 +1,6 @@
 # User Service
 
+## User
 
 ### New user
 
@@ -222,5 +223,74 @@
   "creation_time": "<user creation time>",
   "userid": "<userid>",
   "email": "<email>"
+}
+```
+
+
+## Auth
+
+#### `/api/u/auth/login`
+- logs in the user and uses the same session if provided and valid else creates a new session
+- Request:
+```json
+{
+  "username": "<username>",
+  "password": "<password>",
+  "refresh_token": "<optional refresh token included for the sessions"
+}
+```
+- Response: Status `200`
+```json
+{
+  "valid": "<true if successful>",
+  "access_token": "<access token>",
+  "refresh_token": "<refresh token>",
+  "claims": {
+    "exp": "<expiration time>",
+    "iat": "<issued time>",
+    "userid": "<userid>",
+    "auth_tags": "<auth tags>"
+  },
+  "username": "<username>",
+  "first_name": "<first name>",
+  "last_name": "<last name>"
+}
+```
+
+#### `/api/u/auth/exchange`
+- returns a new access token from a refresh token
+- Request:
+```json
+{
+  "refresh_token": "<refresh token>"
+}
+```
+- Response: Status `200`
+```json
+{
+  "valid": "<true if successful>",
+  "access_token": "<access_token>",
+  "claims": {
+    "exp": "<expiration time>",
+    "iat": "<issued time>",
+    "userid": "<userid>",
+    "auth_tags": "<auth tags>"
+  }
+}
+```
+
+#### `/api/u/auth/refresh`
+- returns a new refresh token from a refresh token and invalidates the provided one
+- Request:
+```json
+{
+  "refresh_token": "<refresh token>"
+}
+```
+- Response: Status `200`
+```json
+{
+  "valid": "<true if successful>",
+  "refresh_token": "<refresh_token>"
 }
 ```
