@@ -70,6 +70,7 @@
 - Response: Status `200`
 ```json
 {
+  "userid": "<userid>",
   "username": "<username>",
   "auth_tags": "<auth tags>",
   "first_name": "<first name>",
@@ -82,6 +83,7 @@
 - Response: Status `200`
 ```json
 {
+  "userid": "<userid>",
   "username": "<username>",
   "auth_tags": "<auth tags>",
   "first_name": "<first name>",
@@ -96,12 +98,12 @@
 - Response: Status `200`
 ```json
 {
+  "userid": "<userid>",
   "username": "<username>",
   "auth_tags": "<auth tags>",
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
-  "userid": "<userid>",
   "email": "<email>"
 }
 ```
