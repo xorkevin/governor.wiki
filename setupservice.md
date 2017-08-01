@@ -1,6 +1,6 @@
-# Conf Service
+# Setup Service
 
-#### `POST /api/conf/setup`
+#### `POST /api/setupz`
 - Request
 ```json
 {
