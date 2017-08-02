@@ -12,7 +12,7 @@
 	"image": "<profile picture url>"
 }
 ```
-- Response: Status `204`
+- Response: Status `201`
 
 #### `PUT /api/profile/:id`
 - Edit a profile
