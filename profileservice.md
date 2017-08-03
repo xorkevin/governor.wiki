@@ -8,8 +8,8 @@
 ```json
 {
   "contact_email": "<contact email>",
-	"bio": "<user bio>",
-	"image": "<profile picture url>"
+  "bio": "<user bio>",
+  "image": "<profile picture url>"
 }
 ```
 - Response: Status `201`
@@ -22,8 +22,8 @@
 ```json
 {
   "contact_email": "<contact email>",
-	"bio": "<user bio>",
-	"image": "<profile picture url>"
+  "bio": "<user bio>",
+  "image": "<profile picture url>"
 }
 ```
 - Response: Status `204`
@@ -40,7 +40,7 @@
 ```json
 {
   "contact_email": "<contact email>",
-	"bio": "<user bio>",
-	"image": "<profile picture url>"
+  "bio": "<user bio>",
+  "image": "<profile picture url>"
 }
 ```
