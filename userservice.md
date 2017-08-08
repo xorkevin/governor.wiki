@@ -231,7 +231,7 @@
 
 ## Auth
 
-#### `/api/u/auth/login`
+#### `POST /api/u/auth/login`
 - logs in the user and uses the same session if provided and valid else creates a new session
 - Request:
 ```json
@@ -259,7 +259,7 @@
 }
 ```
 
-#### `/api/u/auth/exchange`
+#### `POST /api/u/auth/exchange`
 - returns a new access token from a refresh token
 - Request:
 ```json
@@ -281,7 +281,7 @@
 }
 ```
 
-#### `/api/u/auth/refresh`
+#### `POST /api/u/auth/refresh`
 - returns a new refresh token from a refresh token and invalidates the provided one
 - Request:
 ```json
