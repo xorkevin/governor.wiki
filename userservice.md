@@ -43,7 +43,7 @@
 
 ### Forgot password
 
-#### `POST /api/u/user/password/forgot`
+#### `PUT /api/u/user/password/forgot`
 - Sends an email with a password reset key
 - Request:
 ```json
