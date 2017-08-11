@@ -296,3 +296,7 @@
   "refresh_token": "<refresh_token>"
 }
 ```
+
+#### `POST /api/u/auth/logout`
+- deletes auth tokens from cookies
+- Response: Status `204`
