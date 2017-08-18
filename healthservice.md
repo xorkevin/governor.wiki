@@ -31,3 +31,7 @@
 ```
 "Pong"
 ```
+
+#### `GET /api/healthz/error`
+- triggers a test error
+- Response: Status `400`
