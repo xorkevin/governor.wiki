@@ -1,6 +1,6 @@
 # Profile Service
 
-#### `POST /api/profile/:id`
+#### `POST /api/profile`
 - Create a new profile
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
@@ -8,8 +8,7 @@
 ```json
 {
   "contact_email": "<contact email>",
-  "bio": "<user bio>",
-  "image": "<profile picture url>"
+  "bio": "<user bio>"
 }
 ```
 - Response: Status `201`
