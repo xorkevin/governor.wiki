@@ -111,7 +111,7 @@
 
 ### Get sessions
 
-#### `GET /api/u/user/id/:id/sessions`
+#### `GET /api/u/user/id/sessions`
 - gets all refresh token sessions
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
@@ -130,7 +130,7 @@
 }
 ```
 
-#### `DELETE /api/u/user/id/:id/sessions`
+#### `DELETE /api/u/user/id/sessions`
 - deletes the specified sessions from the cache
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
