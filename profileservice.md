@@ -13,7 +13,7 @@
 ```
 - Response: Status `201`
 
-#### `PUT /api/profile/:id`
+#### `PUT /api/profile`
 - Edit a profile
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
@@ -21,26 +21,15 @@
 ```json
 {
   "contact_email": "<contact email>",
-  "bio": "<user bio>",
-  "image": "<profile picture url>"
+  "bio": "<user bio>"
 }
 ```
 - Response: Status `204`
 
-#### `PUT /api/profile/:id/image`
-- Request to edit a profile image
+#### `PUT /api/profile/image`
+- Upload a profile image
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
-- Response:
-```json
-{
-  "key": "<profile picture edit key>"
-}
-```
-- Response: Status `204`
-
-#### `POST /api/profile/:id/image/:key`
-- Upload a profile image
 - Request:
 ```
 HTML Form multipart/form-data
