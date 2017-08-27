@@ -238,7 +238,7 @@
 {
   "username": "<username>",
   "password": "<password>",
-  "refresh_token": "<optional refresh token included for the sessions"
+  "refresh_token": "<optional refresh token included for the sessions>"
 }
 ```
 - Response: Status `200`
