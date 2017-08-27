@@ -145,7 +145,7 @@
 
 ### Edit user
 
-#### `PUT /api/u/user/id/:id`
+#### `PUT /api/u/user/id`
 - updates the user
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by the owner
@@ -159,7 +159,7 @@
 ```
 - Response: Status `204`
 
-#### `PUT /api/u/user/id/:id/email`
+#### `PUT /api/u/user/id/email`
 - updates the user email
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by the owner
@@ -172,7 +172,7 @@
 ```
 - Response: Status `204`
 
-#### `PUT /api/u/user/id/:id/password`
+#### `PUT /api/u/user/id/password`
 - updates the user password
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by the owner
@@ -185,7 +185,7 @@
 ```
 - Response: Status `204`
 
-#### `PATCH /api/u/user/id/:id/rank`
+#### `PATCH /api/u/user/id/rank`
 - updates the user rank
 - Header: `Authorization: Bearer <access token>`
 - Request:
