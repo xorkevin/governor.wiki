@@ -50,6 +50,11 @@ image: <File(image/png, image/jpeg, image/gif)>
 {
   "contact_email": "<contact email>",
   "bio": "<user bio>",
-  "image": "<profile picture url>"
+  "image": "<profile picture preview base64 data uri>"
 }
 ```
+
+#### `GET /api/profile/:id/image`
+- Get a profile picture
+- Response: Status `200`
+  - `image/jpeg`
