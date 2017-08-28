@@ -43,6 +43,19 @@ image: <File(image/png, image/jpeg, image/gif)>
   - Only accessible by owner or admin
 - Response: Status `204`
 
+#### `GET /api/profile`
+- Get a profile
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
+- Response: Status `200`
+```json
+{
+  "contact_email": "<contact email>",
+  "bio": "<user bio>",
+  "image": "<profile picture preview base64 data uri>"
+}
+```
+
 #### `GET /api/profile/:id`
 - Get a profile
 - Response: Status `200`
@@ -53,6 +66,13 @@ image: <File(image/png, image/jpeg, image/gif)>
   "image": "<profile picture preview base64 data uri>"
 }
 ```
+
+#### `GET /api/profile/image`
+- Get a profile picture
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
+- Response: Status `200`
+  - `image/jpeg`
 
 #### `GET /api/profile/:id/image`
 - Get a profile picture
