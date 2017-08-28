@@ -94,7 +94,23 @@
 
 #### `GET /api/u/user/id/:id/private`
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by owner or admin
+  - Only accessible by admin
+- Response: Status `200`
+```json
+{
+  "userid": "<userid>",
+  "username": "<username>",
+  "auth_tags": "<auth tags>",
+  "first_name": "<first name>",
+  "last_name": "<last name>",
+  "creation_time": "<user creation time>",
+  "email": "<email>"
+}
+```
+
+#### `GET /api/u/user`
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
 - Response: Status `200`
 ```json
 {
@@ -111,7 +127,7 @@
 
 ### Get sessions
 
-#### `GET /api/u/user/id/sessions`
+#### `GET /api/u/user/sessions`
 - gets all refresh token sessions
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
@@ -130,7 +146,7 @@
 }
 ```
 
-#### `DELETE /api/u/user/id/sessions`
+#### `DELETE /api/u/user/sessions`
 - deletes the specified sessions from the cache
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
@@ -145,7 +161,7 @@
 
 ### Edit user
 
-#### `PUT /api/u/user/id`
+#### `PUT /api/u/user`
 - updates the user
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by the owner
@@ -159,7 +175,7 @@
 ```
 - Response: Status `204`
 
-#### `PUT /api/u/user/id/email`
+#### `PUT /api/u/user/email`
 - updates the user email
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by the owner
@@ -172,7 +188,7 @@
 ```
 - Response: Status `204`
 
-#### `PUT /api/u/user/id/password`
+#### `PUT /api/u/user/password`
 - updates the user password
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by the owner
@@ -185,7 +201,7 @@
 ```
 - Response: Status `204`
 
-#### `PATCH /api/u/user/id/rank`
+#### `PATCH /api/u/user/rank`
 - updates the user rank
 - Header: `Authorization: Bearer <access token>`
 - Request:
