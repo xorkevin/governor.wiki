@@ -176,13 +176,24 @@
 - Response: Status `204`
 
 #### `PUT /api/u/user/email`
-- updates the user email
+- sends an email to the new address for verification
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by the owner
 - Request:
 ```json
 {
   "email": "<email>",
+  "password": "<password>"
+}
+```
+- Response: Status `204`
+
+#### `PUT /api/u/user/email/verify`
+- verifies the new email address
+- Request:
+```json
+{
+  "key": "<key>",
   "password": "<password>"
 }
 ```
