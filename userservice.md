@@ -66,7 +66,7 @@
 
 ### Get user
 
-#### `GET /api/u/user/id/:id"`
+#### `GET /api/u/user/id/:id`
 - Response: Status `200`
 ```json
 {
@@ -79,7 +79,7 @@
 }
 ```
 
-#### `GET /api/u/user/name/:username"`
+#### `GET /api/u/user/name/:username`
 - Response: Status `200`
 ```json
 {
