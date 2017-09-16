@@ -212,7 +212,7 @@
 ```
 - Response: Status `204`
 
-#### `PATCH /api/u/user/rank`
+#### `PATCH /api/u/user/id/:id/rank`
 - updates the user rank
 - Header: `Authorization: Bearer <access token>`
 - Request:
