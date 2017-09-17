@@ -280,9 +280,6 @@
     "userid": "<userid>",
     "auth_tags": "<auth tags>"
   },
-  "username": "<username>",
-  "first_name": "<first name>",
-  "last_name": "<last name>"
 }
 ```
 
