@@ -26,7 +26,7 @@
 ```
 - Response: Status `204`
 
-#### `PUT /api/profile/image`
+#### `POST /api/profile/image`
 - Upload a profile image
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
