@@ -67,13 +67,6 @@ image: <File(image/png, image/jpeg, image/gif)>
 }
 ```
 
-#### `GET /api/profile/image`
-- Get a profile picture
-- Header: `Authorization: Bearer <access token>`
-  - Only accessible by owner
-- Response: Status `200`
-  - `image/jpeg`
-
 #### `GET /api/profile/:id/image`
 - Get a profile picture
 - Response: Status `200`
