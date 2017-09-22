@@ -281,7 +281,7 @@
 {
   "username": "<username>",
   "password": "<password>",
-  "refresh_token": "<optional refresh token included for the sessions>"
+  "session_token": "<optional session token included to show continuity>"
 }
 ```
 - Response: Status `200`
@@ -290,6 +290,7 @@
   "valid": "<true if successful>",
   "access_token": "<access token>",
   "refresh_token": "<refresh token>",
+  "session_token": "<session_token>",
   "claims": {
     "exp": "<expiration time>",
     "iat": "<issued time>",
