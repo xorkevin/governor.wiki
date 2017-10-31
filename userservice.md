@@ -140,6 +140,17 @@
 }
 ```
 
+#### `GET /api/u/user/role/:role?amount=<amount>&offset=<offset>`
+- Get comments of a post
+- Response: Status `200`
+```json
+{
+  "users": [
+    "<list of userids>"
+  ]
+}
+```
+
 
 ### Get sessions
 
