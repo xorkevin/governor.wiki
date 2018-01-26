@@ -141,12 +141,26 @@
 ```
 
 #### `GET /api/u/user/role/:role?amount=<amount>&offset=<offset>`
-- Get comments of a post
+- Get all users of a role
 - Response: Status `200`
 ```json
 {
   "users": [
     "<list of userids>"
+  ]
+}
+```
+
+#### `GET /api/u/user/all?amount=<amount>&offset=<offset>`
+- Get user information
+- Response: Status `200`
+```json
+{
+  "users": [
+    {
+      "userid": "<userid>",
+      "email": "<email"
+    }
   ]
 }
 ```
