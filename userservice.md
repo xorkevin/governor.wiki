@@ -48,7 +48,7 @@
 - Request:
 ```json
 {
-  "username": "<username>"
+  "username": "<username or email>"
 }
 ```
 - Response: Status `204`
@@ -304,7 +304,7 @@
 - Request:
 ```json
 {
-  "username": "<username>",
+  "username": "<username or email>",
   "password": "<password>",
   "session_token": "<optional session token included to show continuity>"
 }
