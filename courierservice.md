@@ -13,8 +13,7 @@
 - Response: Status `200`
   - `image/png`
 
-#### `GET /api/courier/link?
-amount=<amount>&offset=<offset>&asc=<ascending>&creatorid=<creatorid>`
+#### `GET /api/courier/link?amount=<amount>&offset=<offset>&asc=<ascending>&creatorid=<creatorid>`
 
 - Get a list of links
 - asc: optional, default false, sorts results in ascending or
