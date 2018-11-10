@@ -153,13 +153,30 @@
 
 #### `GET /api/u/user/all?amount=<amount>&offset=<offset>`
 - Get user information
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by admin
 - Response: Status `200`
 ```json
 {
   "users": [
     {
       "userid": "<userid>",
-      "email": "<email"
+      "username": "<username>",
+      "email": "<email>"
+    }
+  ]
+}
+```
+
+#### `GET /api/u/user/ids?ids=<comma,separated,userids>`
+- Get public user information
+- Response: Status `200`
+```json
+{
+  "users": [
+    {
+      "userid": "<userid>",
+      "username": "<username>",
     }
   ]
 }
