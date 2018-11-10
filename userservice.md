@@ -75,7 +75,7 @@
   "auth_tags": "<auth tags>",
   "first_name": "<first name>",
   "last_name": "<last name>",
-  "creation_time": "<user creation time>"
+  "creation_time": "<unix time>"
 }
 ```
 
