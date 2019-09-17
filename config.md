@@ -1,34 +1,60 @@
 # Config
-Example configuration of the auth service:
+Example configuration of services:
 ```yaml
-version: v0.1.0
 mode: INFO # logging mode, values: DEBUG INFO WARN ERROR FATAL PANIC
 port: 8080 # port to run the app on
 baseurl: /api # base url to append to each route on the server
-postgres:
+publicdir: public
+maxreqsize: 2M
+alloworigins:
+  - http://localhost
+database:
   user: postgres
   password: admin
   dbname: governor
-  host: gpostgres
+  host: postgres
   port: 5432
   sslmode: disable
-redis:
+kvstore:
   password: admin
   dbname: 0
-  host: gredis
+  host: redis
   port: 6379
-userauth:
-  issuer: governor_auth # jwt issuer
-  secret: secret # secret for jwt
-  duration: 15m # duration for the access token
-  refresh_duration: 168h # duration for the refresh token
-user:
-  confirm_duration: 24h
-  password_reset_duration: 24h
+objstore:
+  keyid: admin
+  keysecret: adminsecret
+  host: minio
+  port: 9000
+  sslmode: false
+msgqueue:
+  host: messenger
+  port: 4222
+  cluster: nss
+template:
+  dir: templates
 mail:
+  host: mail
+  port: 587
   username: test
   password: test
-  host: gmail
-  port: 1025
-  from_address: gov@hack.com
+  fromaddress: gov@xorkevin.com
+  fromname: Governor
+  workersize: 2
+  connmsgcap: 100
+  conntimeout: 4s
+gate:
+  issuer: governor # jwt issuer
+  secret: secret # secret for jwt
+user:
+  accesstime: 5m # duration for the access token
+  refreshtime: 4380h # duration for the refresh token
+  refreshcache: 24h # duration for a session before it restarts
+  confirmtime: 24h
+  passwordresettime: 24h
+  newloginemail: true
+  passwordminsize: 8
+  issuer: governor # jwt issuer
+  secret: secret # secret for jwt
+courier:
+  cachetime: 24h
 ```
