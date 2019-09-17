@@ -40,25 +40,16 @@
 }
 ```
 
-
-### Forgot password
-
-#### `PUT /api/u/user/password/forgot`
-- Sends an email with a password reset key
+#### `DELETE /api/u/user/id/:id`
+- deletes the user and all sessions from cache
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
 - Request:
 ```json
 {
-  "username": "<username or email>"
-}
-```
-- Response: Status `204`
-
-#### `PUT /api/u/user/password/forgot/reset`
-- Request:
-```json
-{
-  "key": "<password reset key",
-  "new_password": "<new password>"
+  "userid": "<userid>",
+  "username": "<username>",
+  "password": "<password>"
 }
 ```
 - Response: Status `204`
@@ -235,6 +226,19 @@
 ```
 - Response: Status `204`
 
+#### `PATCH /api/u/user/id/:id/rank`
+- updates the user rank
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by allowed parties depending on the ranks added and removed
+- Request:
+```json
+{
+  "add": "<comma separated rank values>",
+  "remove": "<comma separated rank values>"
+}
+```
+- Response: Status `204`
+
 #### `PUT /api/u/user/email`
 - sends an email to the new address for verification
 - Header: `Authorization: Bearer <access token>`
@@ -272,28 +276,25 @@
 ```
 - Response: Status `204`
 
-#### `PATCH /api/u/user/id/:id/rank`
-- updates the user rank
-- Header: `Authorization: Bearer <access token>`
+
+### Forgot password
+
+#### `PUT /api/u/user/password/forgot`
+- Sends an email with a password reset key
 - Request:
 ```json
 {
-  "add": "<comma separated rank values>",
-  "remove": "<comma separated rank values>"
+  "username": "<username or email>"
 }
 ```
 - Response: Status `204`
 
-#### `DELETE /api/u/user/id/:id`
-- deletes the user and all sessions from cache
-- Header: `Authorization: Bearer <access token>`
-  - Only accessible by owner
+#### `PUT /api/u/user/password/forgot/reset`
 - Request:
 ```json
 {
-  "userid": "<userid>",
-  "username": "<username>",
-  "password": "<password>"
+  "key": "<password reset key>",
+  "new_password": "<new password>"
 }
 ```
 - Response: Status `204`
@@ -325,7 +326,7 @@
 {
   "username": "<username or email>",
   "password": "<password>",
-  "session_token": "<optional session token included to show continuity>"
+  "session_token": "<optional session token in req body>"
 }
 ```
 - Response: Status `200`
@@ -357,6 +358,8 @@
 {
   "valid": "<true if successful>",
   "access_token": "<access_token>",
+  "refresh_token": "<optional refresh token if the session restarts>",
+  "session_token": "<optional session token if the session restarts>",
   "claims": {
     "exp": "<expiration time>",
     "iat": "<issued time>",
@@ -378,10 +381,24 @@
 ```json
 {
   "valid": "<true if successful>",
+  "access_token": "<access_token>",
   "refresh_token": "<refresh_token>"
+  "session_token": "<session token>",
+  "claims": {
+    "exp": "<expiration time>",
+    "iat": "<issued time>",
+    "userid": "<userid>",
+    "auth_tags": "<auth tags>"
+  }
 }
 ```
 
 #### `POST /api/u/auth/logout`
-- deletes auth tokens from cookies
+- deletes the session
+- Request:
+```json
+{
+  "refresh_token": "<refresh token>"
+}
+```
 - Response: Status `204`

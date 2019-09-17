@@ -2,14 +2,17 @@
 
 #### `GET /api/healthz/check`
 - Response: Status `200`
+```
+"<time date string>"
+```
+
+#### `GET /api/healthz/report`
+- Response: Status `200`
 ```json
 {
-  "time": "<date string>",
+  "time": "<time date string>",
   "errs": [
     {
-      "origin": "<module origin>",
-      "source": "<module source>",
-      "code": "<error code>",
       "message": "<error message>"
     }
   ]
