@@ -257,6 +257,7 @@
 - Request:
 ```json
 {
+  "userid": "<userid>",
   "key": "<key>",
   "password": "<password>"
 }
@@ -293,6 +294,7 @@
 - Request:
 ```json
 {
+  "userid": "<userid>",
   "key": "<password reset key>",
   "new_password": "<new password>"
 }
