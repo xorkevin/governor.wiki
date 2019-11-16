@@ -29,6 +29,7 @@
 - Request:
 ```json
 {
+  "email": "<email>",
   "key": "<confirmation key>"
 }
 ```
