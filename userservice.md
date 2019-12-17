@@ -43,6 +43,8 @@
 
 #### `GET /api/u/user/approvals?amount=<amount>&offset=<offset>`
 - Gets a list of user approvals (if user approval config is turned on)
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by user
 - Response: Status `200`
 ```json
 {
@@ -62,10 +64,14 @@
 
 #### `POST /api/u/user/approvals/id/:id`
 - Approves a new user request and sends an email to verify the account
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by user
 - Response: Status `204`
 
 #### `DELETE /api/u/user/approvals/id/:id`
 - Deletes a new user request
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by user
 - Response: Status `204`
 
 #### `DELETE /api/u/user/id/:id`

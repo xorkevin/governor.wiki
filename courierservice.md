@@ -20,7 +20,7 @@
   descending order
 - creatorid: optional, filters the results by creatorid
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by admin
+  - Only accessible by courier
 - Response: Status `200`
 ```json
 {
@@ -38,7 +38,7 @@
 #### `POST /api/courier/link`
 - Create a new link
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by admin
+  - Only accessible by courier
 - Request
 ```json
 {
@@ -56,5 +56,49 @@
 #### `DELETE /api/courier/link/:linkid`
 - Delete a link
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by admin
+  - Only accessible by courier
+- Response: Status `204`
+
+#### `GET /api/courier/brand?amount=<amount>&offset=<offset>`
+
+- Get a list of link brands
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by courier
+- Response: Status `200`
+```json
+{
+  "brands": [
+    {
+      "brandid": "<linkid>",
+      "creatorid": "<creatorid>",
+      "creation_time": "<unix time>"
+    }
+  ]
+}
+```
+
+#### `GET /api/courier/brand/:brandid/image`
+
+- Get the brand image
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by courier
+- Response: Status `200`
+  - `image/png`
+
+#### `POST /api/courier/brand`
+- Create a new brand
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by courier
+- Request:
+```
+HTML Form multipart/form-data
+brandid: string
+image: <File(image/png, image/jpeg, image/gif)>
+```
+- Response: Status `201`
+
+#### `DELETE /api/courier/brand/:brandid`
+- Delete a brand
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by courier
 - Response: Status `204`
