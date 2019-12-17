@@ -41,6 +41,33 @@
 }
 ```
 
+#### `GET /api/u/user/approvals?amount=<amount>&offset=<offset>`
+- Gets a list of user approvals (if user approval config is turned on)
+- Response: Status `200`
+```json
+{
+  "approvals": [
+    {
+      "userid": "<userid>",
+      "username": "<username>",
+      "auth_tags": "<auth tags>",
+      "first_name": "<first name>",
+      "last_name": "<last name>",
+      "creation_time": "<user creation time>",
+      "email": "<email>"
+    }
+  ]
+}
+```
+
+#### `POST /api/u/user/approvals/id/:id`
+- Approves a new user request and sends an email to verify the account
+- Response: Status `204`
+
+#### `DELETE /api/u/user/approvals/id/:id`
+- Deletes a new user request
+- Response: Status `204`
+
 #### `DELETE /api/u/user/id/:id`
 - deletes the user and all sessions from cache
 - Header: `Authorization: Bearer <access token>`
