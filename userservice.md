@@ -438,3 +438,57 @@
 }
 ```
 - Response: Status `204`
+
+
+## Apikey
+
+#### `GET /api/u/apikey?amount=<amount>&offset=<offset>`
+- gets apikeys
+- Response: Status `200`
+```json
+{
+  "apikeys": [
+    {
+      "keyid": "<keyid>",
+      "auth_tags": "<auth tags>",
+      "name": "<name>",
+      "desc": "<description>",
+      "time": "<time>"
+    }
+  ]
+}
+```
+
+#### `POST /api/u/apikey`
+- creates a new apikey
+- Request:
+```json
+{
+  "auth_tags": "<auth tags>",
+  "name": "<name>",
+  "desc": "<description>",
+}
+```
+- Response: Status `201`
+```json
+{
+  "keyid": "<keyid>",
+  "key": "<key>",
+}
+```
+
+#### `PUT /api/u/apikey/id/:id`
+- updates an apikey
+- Request:
+```json
+{
+  "auth_tags": "<auth tags>",
+  "name": "<name>",
+  "desc": "<description>",
+}
+```
+- Response: Status `204`
+
+#### `DELETE /api/u/apikey/id/:id`
+- deletes an apikey
+- Response: Status `204`
