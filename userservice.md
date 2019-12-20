@@ -75,7 +75,7 @@
 - Response: Status `204`
 
 #### `DELETE /api/u/user/id/:id`
-- deletes the user and all sessions from cache
+- deletes the user, user apikeys, and all sessions from cache
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
 - Request:
@@ -212,7 +212,7 @@
 
 ### Get sessions
 
-#### `GET /api/u/user/sessions`
+#### `GET /api/u/user/sessions?amount=<amount>&offset=<offset>`
 - gets all refresh token sessions
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
