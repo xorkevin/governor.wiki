@@ -376,8 +376,8 @@
     "exp": "<expiration time>",
     "iat": "<issued time>",
     "userid": "<userid>",
-    "auth_tags": "<auth tags>"
   },
+  "auth_tags": "<auth tags>"
 }
 ```
 
@@ -400,8 +400,8 @@
     "exp": "<expiration time>",
     "iat": "<issued time>",
     "userid": "<userid>",
-    "auth_tags": "<auth tags>"
-  }
+  },
+  "auth_tags": "<optional auth tags if the session restarts>"
 }
 ```
 
@@ -424,8 +424,8 @@
     "exp": "<expiration time>",
     "iat": "<issued time>",
     "userid": "<userid>",
-    "auth_tags": "<auth tags>"
-  }
+  },
+  "auth_tags": "<auth tags>"
 }
 ```
 
