@@ -401,7 +401,7 @@
     "iat": "<issued time>",
     "userid": "<userid>",
   },
-  "auth_tags": "<optional auth tags if the session restarts>"
+  "auth_tags": "<auth tags>"
 }
 ```
 
