@@ -401,7 +401,7 @@
 {
   "valid": "<true if successful>",
   "access_token": "<access_token>",
-  "refresh_token": "<refresh_token>"
+  "refresh_token": "<refresh_token>",
   "session_token": "<session token>",
   "claims": {
     "exp": "<expiration time>",
