@@ -8,6 +8,8 @@ publicdir: public
 maxreqsize: 2M
 alloworigins:
   - http://localhost
+routerewrite:
+  '/link/*': '/api/courier/link/$1' # will change route /link/some/route to /api/courier/link/some/route
 database:
   user: postgres
   password: admin
@@ -30,6 +32,18 @@ msgqueue:
   host: messenger
   port: 4222
   cluster: nss
+  token: admin
+msgstoredb:
+  user: nss
+  password: admin
+  dbname: nss_db
+  host: localhost
+  port: 5433
+  sslmode: disable
+pubsub:
+  host: localhost
+  port: 4224
+  token: admin
 template:
   dir: templates
 mail:
@@ -37,11 +51,13 @@ mail:
   port: 587
   username: test
   password: test
-  fromaddress: gov@xorkevin.com
+  fromaddress: no-reply@xorkevin.com
   fromname: Governor
   workersize: 2
   connmsgcap: 100
   conntimeout: 4s
+role:
+  rolecache: 24h
 gate:
   issuer: governor # jwt issuer
   secret: secret # secret for jwt
@@ -53,8 +69,11 @@ user:
   passwordresettime: 24h
   newloginemail: true
   passwordminsize: 8
+  userapproval: false # requires admin approval to create an account
   issuer: governor # jwt issuer
   secret: secret # secret for jwt
 courier:
+  fallbacklink: http://localhost:8080
+  linkprefix: http://localhost:8080/link
   cachetime: 24h
 ```
