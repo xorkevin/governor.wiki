@@ -58,7 +58,7 @@ mail:
   conntimeout: 4s
 role:
   rolecache: 24h
-gate:
+token:
   issuer: governor # jwt issuer
   secret: secret # secret for jwt
 user:
@@ -70,8 +70,6 @@ user:
   newloginemail: true
   passwordminsize: 8
   userapproval: false # requires admin approval to create an account
-  issuer: governor # jwt issuer
-  secret: secret # secret for jwt
 courier:
   fallbacklink: http://localhost:8080
   linkprefix: http://localhost:8080/link
