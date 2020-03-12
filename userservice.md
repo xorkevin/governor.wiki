@@ -486,7 +486,7 @@
 - deletes an apikey
 - Response: Status `204`
 
-#### `POST /api/u/apikey/check?authtags=<authtags>`
+#### `Any /api/u/apikey/check?authtags=<authtags>`
 - checks if an apikey has permissions
 - useful for terminating forward auth
 - Header: `Authorization: Basic <basic auth>`
