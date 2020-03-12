@@ -472,6 +472,25 @@
 ```
 - Response: Status `204`
 
+#### `PUT /api/u/apikey/id/:id/rotate`
+- rotates an apikey
+- Response: Status `200`
+```json
+{
+  "keyid": "<keyid>",
+  "key": "<key>",
+}
+```
+
 #### `DELETE /api/u/apikey/id/:id`
 - deletes an apikey
 - Response: Status `204`
+
+#### `POST /api/u/apikey/check?authtags=<authtags>`
+- checks if an apikey has permissions
+- useful for terminating forward auth
+- Header: `Authorization: Basic <basic auth>`
+- Response: Status `200`
+```
+OK
+```
