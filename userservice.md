@@ -491,6 +491,8 @@
 - useful for terminating forward auth
 - Header: `Authorization: Basic <basic auth>`
 - Response: Status `200`
-```
-OK
+```json
+{
+  "message": "OK",
+}
 ```
