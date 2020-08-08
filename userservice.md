@@ -52,7 +52,6 @@
     {
       "userid": "<userid>",
       "username": "<username>",
-      "auth_tags": "<auth tags>",
       "first_name": "<first name>",
       "last_name": "<last name>",
       "creation_time": "<user creation time>",
@@ -97,7 +96,7 @@
 {
   "userid": "<userid>",
   "username": "<username>",
-  "auth_tags": "<auth tags>",
+  "auth_tags": ["<role>"],
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<unix time>"
@@ -110,7 +109,7 @@
 {
   "userid": "<userid>",
   "username": "<username>",
-  "auth_tags": "<auth tags>",
+  "auth_tags": ["<role>"],
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>"
@@ -125,7 +124,7 @@
 {
   "userid": "<userid>",
   "username": "<username>",
-  "auth_tags": "<auth tags>",
+  "auth_tags": ["<role>"],
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
@@ -141,7 +140,7 @@
 {
   "userid": "<userid>",
   "username": "<username>",
-  "auth_tags": "<auth tags>",
+  "auth_tags": ["<role>"],
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
@@ -157,11 +156,47 @@
 {
   "userid": "<userid>",
   "username": "<username>",
-  "auth_tags": "<auth tags>",
+  "auth_tags": ["<role>"],
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
   "email": "<email>"
+}
+```
+
+#### `GET /api/u/user/roles?amount=<amount>&offset=<offset>`
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
+- Response: Status `200`
+```json
+{
+  "roles": ["<role>"]
+}
+```
+
+#### `GET /api/u/user/roleint?roles=<comma,separated,roles>`
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
+- Response: Status `200`
+```json
+{
+  "roles": ["<role>"]
+}
+```
+
+#### `GET /api/u/user/id/:id/roles?amount=<amount>&offset=<offset>`
+- Response: Status `200`
+```json
+{
+  "roles": ["<role>"]
+}
+```
+
+#### `GET /api/u/user/id/:id/roleint?roles=<comma,separated,roles>`
+- Response: Status `200`
+```json
+{
+  "roles": ["<role>"]
 }
 ```
 
@@ -361,7 +396,6 @@
     "iat": "<issued time>",
     "userid": "<userid>",
   },
-  "auth_tags": "<auth tags>"
 }
 ```
 
@@ -386,7 +420,6 @@
     "iat": "<issued time>",
     "userid": "<userid>",
   },
-  "auth_tags": "<auth tags>"
 }
 ```
 
@@ -411,7 +444,6 @@
     "iat": "<issued time>",
     "userid": "<userid>",
   },
-  "auth_tags": "<auth tags>"
 }
 ```
 
