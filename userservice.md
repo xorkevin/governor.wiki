@@ -352,6 +352,7 @@
 ```json
 {
   "valid": "<true if successful>",
+  "refresh": true,
   "access_token": "<access token>",
   "refresh_token": "<refresh token>",
   "session_token": "<session_token>",
@@ -376,9 +377,10 @@
 ```json
 {
   "valid": "<true if successful>",
+  "refresh": "<true if session refreshed>",
   "access_token": "<access_token>",
-  "refresh_token": "<optional refresh token if the session restarts>",
-  "session_token": "<optional session token if the session restarts>",
+  "refresh_token": "<refresh token>",
+  "session_token": "<session token>",
   "claims": {
     "exp": "<expiration time>",
     "iat": "<issued time>",
@@ -400,6 +402,7 @@
 ```json
 {
   "valid": "<true if successful>",
+  "refresh": true,
   "access_token": "<access_token>",
   "refresh_token": "<refresh_token>",
   "session_token": "<session token>",
