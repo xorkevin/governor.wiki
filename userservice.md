@@ -302,8 +302,8 @@
 - Request:
 ```json
 {
-  "add": "<comma separated rank values>",
-  "remove": "<comma separated rank values>"
+  "add": ["<role>"],
+  "remove": ["<role>"]
 }
 ```
 - Response: Status `204`
