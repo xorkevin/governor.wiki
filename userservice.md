@@ -96,7 +96,7 @@
 {
   "userid": "<userid>",
   "username": "<username>",
-  "auth_tags": ["<role>"],
+  "roles": ["<role>"],
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<unix time>"
@@ -109,7 +109,7 @@
 {
   "userid": "<userid>",
   "username": "<username>",
-  "auth_tags": ["<role>"],
+  "roles": ["<role>"],
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>"
@@ -124,7 +124,7 @@
 {
   "userid": "<userid>",
   "username": "<username>",
-  "auth_tags": ["<role>"],
+  "roles": ["<role>"],
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
@@ -140,7 +140,7 @@
 {
   "userid": "<userid>",
   "username": "<username>",
-  "auth_tags": ["<role>"],
+  "roles": ["<role>"],
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
@@ -156,7 +156,7 @@
 {
   "userid": "<userid>",
   "username": "<username>",
-  "auth_tags": ["<role>"],
+  "roles": ["<role>"],
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
