@@ -45,6 +45,7 @@
 - Gets a list of user approvals (if user approval config is turned on)
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by user
+- Scope: `gov.user.approval:read`
 - Response: Status `200`
 ```json
 {
@@ -65,18 +66,21 @@
 - Approves a new user request and sends an email to verify the account
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by user
+- Scope: `gov.user.approval:write`
 - Response: Status `204`
 
 #### `DELETE /api/u/user/approvals/id/:id`
 - Deletes a new user request
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by user
+- Scope: `gov.user.approval:write`
 - Response: Status `204`
 
 #### `DELETE /api/u/user/id/:id`
 - deletes the user, user apikeys, and all sessions from cache
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
+- Scope: `gov.user.account:delete`
 - Request:
 ```json
 {
@@ -119,6 +123,7 @@
 #### `GET /api/u/user/id/:id/private`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by admin
+- Scope: `gov.user.admin:read`
 - Response: Status `200`
 ```json
 {
@@ -135,6 +140,7 @@
 #### `GET /api/u/user/name/:username/private`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by admin
+- Scope: `gov.user.admin:read`
 - Response: Status `200`
 ```json
 {
@@ -151,6 +157,7 @@
 #### `GET /api/u/user`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
+- Scope: `gov.user.account:read`
 - Response: Status `200`
 ```json
 {
@@ -167,6 +174,7 @@
 #### `GET /api/u/user/roles?amount=<amount>&offset=<offset>`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
+- Scope: `gov.user.account:read`
 - Response: Status `200`
 ```json
 {
@@ -177,6 +185,7 @@
 #### `GET /api/u/user/roleint?roles=<comma,separated,roles>`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
+- Scope: `gov.user.account:read`
 - Response: Status `200`
 ```json
 {
@@ -215,6 +224,7 @@
 - Get user information
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by admin
+- Scope: `gov.user.admin:read`
 - Response: Status `200`
 ```json
 {
@@ -251,6 +261,7 @@
 - gets all refresh token sessions
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
+- Scope: `gov.user.session:read`
 - Response: Status `200`
 ```json
 {
@@ -270,6 +281,7 @@
 - deletes the specified sessions from the cache
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
+- Scope: `gov.user.session:write`
 - Request:
 ```json
 {
@@ -285,6 +297,7 @@
 - updates the user
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by the owner
+- Scope: `gov.user.account:write`
 - Request:
 ```json
 {
@@ -299,6 +312,7 @@
 - updates the user rank
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by allowed parties depending on the ranks added and removed
+- Scope: `gov.user.admin:write`
 - Request:
 ```json
 {
@@ -312,6 +326,7 @@
 - sends an email to the new address for verification
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by the owner
+- Scope: `gov.user.account:write`
 - Request:
 ```json
 {
@@ -337,6 +352,7 @@
 - updates the user password
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by the owner
+- Scope: `gov.user.account:write`
 - Request:
 ```json
 {
