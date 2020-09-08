@@ -394,7 +394,7 @@
   "claims": {
     "exp": "<expiration time>",
     "iat": "<issued time>",
-    "userid": "<userid>",
+    "sub": "<userid>",
   },
 }
 ```
@@ -418,7 +418,7 @@
   "claims": {
     "exp": "<expiration time>",
     "iat": "<issued time>",
-    "userid": "<userid>",
+    "sub": "<userid>",
   },
 }
 ```
@@ -442,7 +442,7 @@
   "claims": {
     "exp": "<expiration time>",
     "iat": "<issued time>",
-    "userid": "<userid>",
+    "sub": "<userid>",
   },
 }
 ```
@@ -462,13 +462,16 @@
 
 #### `GET /api/u/apikey?amount=<amount>&offset=<offset>`
 - gets apikeys
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Scope: `gov.user.apikey:read`
 - Response: Status `200`
 ```json
 {
   "apikeys": [
     {
       "keyid": "<keyid>",
-      "auth_tags": "<auth tags>",
+      "scope": "<space delimited scopes>",
       "name": "<name>",
       "desc": "<description>",
       "time": "<time>"
@@ -479,10 +482,13 @@
 
 #### `POST /api/u/apikey`
 - creates a new apikey
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Scope: `gov.user.apikey:write`
 - Request:
 ```json
 {
-  "auth_tags": "<auth tags>",
+  "scope": "<space delimited scopes>",
   "name": "<name>",
   "desc": "<description>",
 }
@@ -497,10 +503,13 @@
 
 #### `PUT /api/u/apikey/id/:id`
 - updates an apikey
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Scope: `gov.user.apikey:write`
 - Request:
 ```json
 {
-  "auth_tags": "<auth tags>",
+  "scope": "<space delimited scopes>",
   "name": "<name>",
   "desc": "<description>",
 }
@@ -509,6 +518,9 @@
 
 #### `PUT /api/u/apikey/id/:id/rotate`
 - rotates an apikey
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Scope: `gov.user.apikey:write`
 - Response: Status `200`
 ```json
 {
@@ -519,9 +531,12 @@
 
 #### `DELETE /api/u/apikey/id/:id`
 - deletes an apikey
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Scope: `gov.user.apikey:write`
 - Response: Status `204`
 
-#### `Any /api/u/apikey/check?authtags=<authtags>`
+#### `Any /api/u/apikey/check?roles=<roles>&scope=<space delimited scopes>`
 - checks if an apikey has permissions
 - useful for terminating forward auth
 - Header: `Authorization: Basic <basic auth>`
