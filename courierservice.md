@@ -21,6 +21,7 @@
 - creatorid: optional, filters the results by creatorid
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
+- Scope: `gov.courier.link:read`
 - Response: Status `200`
 ```json
 {
@@ -39,6 +40,7 @@
 - Create a new link
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
+- Scope: `gov.courier.link:write`
 - Request
 ```json
 {
@@ -57,6 +59,7 @@
 - Delete a link
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
+- Scope: `gov.courier.link:write`
 - Response: Status `204`
 
 #### `GET /api/courier/brand?amount=<amount>&offset=<offset>`
@@ -64,6 +67,7 @@
 - Get a list of link brands
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
+- Scope: `gov.courier.brand:read`
 - Response: Status `200`
 ```json
 {
@@ -82,6 +86,7 @@
 - Get the brand image
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
+- Scope: `gov.courier.brand:read`
 - Response: Status `200`
   - `image/png`
 
@@ -89,6 +94,7 @@
 - Create a new brand
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
+- Scope: `gov.courier.brand:write`
 - Request:
 ```
 HTML Form multipart/form-data
@@ -101,4 +107,5 @@ image: <File(image/png, image/jpeg, image/gif)>
 - Delete a brand
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
+- Scope: `gov.courier.brand:write`
 - Response: Status `204`

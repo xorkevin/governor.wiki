@@ -4,6 +4,7 @@
 - Create a new profile
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
+- Scope: `gov.profile:write`
 - Request:
 ```json
 {
@@ -17,6 +18,7 @@
 - Edit a profile
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
+- Scope: `gov.profile:write`
 - Request:
 ```json
 {
@@ -30,6 +32,7 @@
 - Upload a profile image
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
+- Scope: `gov.profile:write`
 - Request:
 ```
 HTML Form multipart/form-data
@@ -41,12 +44,14 @@ image: <File(image/png, image/jpeg, image/gif)>
 - Edit a profile
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner or admin
+- Scope: `gov.profile:write`
 - Response: Status `204`
 
 #### `GET /api/profile`
 - Get a profile
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
+- Scope: `gov.profile:read`
 - Response: Status `200`
 ```json
 {
