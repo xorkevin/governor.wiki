@@ -41,7 +41,7 @@ image: <File(image/png, image/jpeg, image/gif)>
 - Response: Status `204`
 
 #### `DELETE /api/profile/:id`
-- Edit a profile
+- Delete a profile
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner or admin
 - Scope: `gov.profile:write`

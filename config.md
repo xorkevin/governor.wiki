@@ -2,76 +2,89 @@
 Example configuration of services:
 ```yaml
 mode: INFO # logging mode, values: DEBUG INFO WARN ERROR FATAL PANIC
-port: 8080 # port to run the app on
+logoutput: STDOUT
+port: 8080
 baseurl: /api # base url to append to each route on the server
-publicdir: public
+templatedir: templates
 maxreqsize: 2M
-alloworigins:
-  - http://localhost
+alloworigins: []
 routerewrite:
-  '/link/*': '/api/courier/link/$1' # will change route /link/some/route to /api/courier/link/some/route
+  - host: go.governor.dev.home:8080
+    methods: ['GET']
+    pattern: '^/([A-Za-z0-9_-]{2,}(?:/image)?)$'
+    replace: /api/courier/link/$1
+vault:
+  addr: http://vault.vault.svc.cluster.local:8200
+  k8s:
+    auth: true
+    role: governor-governor-role
 database:
-  user: postgres
-  password: admin
-  dbname: governor
-  host: postgres
+  auth: database/creds/governor-postgres-role
+  dbname: postgres
+  host: postgres-postgres.governor.svc.cluster.local
   port: 5432
   sslmode: disable
+  hbinterval: 5
+  hbmaxfail: 5
 kvstore:
-  password: admin
+  auth: kv/data/infra/governor/redis
   dbname: 0
-  host: redis
+  host: redis-redis.governor.svc.cluster.local
   port: 6379
+  hbinterval: 5
+  hbmaxfail: 5
 objstore:
-  keyid: admin
-  keysecret: adminsecret
-  host: minio
+  auth: kv/data/infra/governor/minio
+  host: minio-minio.governor.svc.cluster.local
   port: 9000
   sslmode: false
+  location: us-east-1
+  hbinterval: 5
+  hbmaxfail: 5
 msgqueue:
-  host: messenger
+  auth: kv/data/infra/governor/natsstream
+  host: natsstream-nats-streaming.governor.svc.cluster.local
   port: 4222
-  cluster: nss
-  token: admin
-msgstoredb:
-  user: nss
-  password: admin
-  dbname: nss_db
-  host: localhost
-  port: 5433
-  sslmode: disable
+  cluster: nats-streaming
+  hbinterval: 5
+  hbmaxfail: 5
 pubsub:
-  host: localhost
-  port: 4224
-  token: admin
+  auth: kv/data/infra/governor/nats
+  host: nats-nats.governor.svc.cluster.local
+  port: 4222
+  hbinterval: 5
+  hbmaxfail: 5
 template:
   dir: templates
 mail:
-  host: mail
+  auth: kv/data/external/smtp
+  host: localhost
   port: 587
-  username: test
-  password: test
   fromaddress: no-reply@xorkevin.com
   fromname: Governor
-  workersize: 2
-  connmsgcap: 100
-  conntimeout: 4s
 role:
   rolecache: 24h
+apikey:
+  scopecache: 24h
 token:
-  issuer: governor # jwt issuer
-  secret: secret # secret for jwt
+  tokensecret: kv/data/app/governor/token
+  rsakey: kv/data/app/governor/rsakey
+  issuer: governor
+  audience: governor
 user:
-  accesstime: 5m # duration for the access token
-  refreshtime: 4380h # duration for the refresh token
-  refreshcache: 24h # duration for a session before it restarts
+  accesstime: 5m
+  refreshtime: 4380h
+  refreshcache: 24h
   confirmtime: 24h
   passwordresettime: 24h
   newloginemail: true
   passwordminsize: 8
-  userapproval: false # requires admin approval to create an account
+  userapproval: false
+  email:
+    url:
+      base: http://governor.dev.home:8080
 courier:
-  fallbacklink: http://localhost:8080
-  linkprefix: http://localhost:8080/link
+  fallbacklink: http://governor.dev.home:8080
+  linkprefix: http://go.governor.dev.home:8080
   cachetime: 24h
 ```
