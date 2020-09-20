@@ -78,7 +78,7 @@
 ```
 - Response: Status `204`
 
-#### `POST /api/oauth/app/:clientid/image`
+#### `PUT /api/oauth/app/:clientid/image`
 - Upload an app logo
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by oauth
@@ -89,6 +89,19 @@ HTML Form multipart/form-data
 image: <File(image/png, image/jpeg, image/gif)>
 ```
 - Response: Status `204`
+
+#### `PUT /api/oauth/app/:clientid/rotate`
+- Rotates the client secret
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by oauth
+- Scope: `gov.user.oauth.app:write`
+- Response: Status `200`
+```json
+{
+  "client_id": "<client id>",
+  "key": "<client secret>"
+}
+```
 
 #### `DELETE /api/oauth/app/:clientid`
 - Delete an app
