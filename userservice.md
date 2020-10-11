@@ -5,7 +5,7 @@
 ### New user
 
 #### `POST /api/u/user`
-- Stores a new user in cache and sends an email to await confirmation
+- Stores a new user in approvals and sends an email to await confirmation
 - Request:
 ```json
 {
@@ -29,7 +29,7 @@
 - Request:
 ```json
 {
-  "email": "<email>",
+  "userid": "<userid>",
   "key": "<confirmation key>"
 }
 ```
@@ -42,7 +42,7 @@
 ```
 
 #### `GET /api/u/user/approvals?amount=<amount>&offset=<offset>`
-- Gets a list of user approvals (if user approval config is turned on)
+- Gets a list of user approvals
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by user
 - Scope: `gov.user.approval:read`
