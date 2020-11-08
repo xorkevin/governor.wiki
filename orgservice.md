@@ -67,7 +67,6 @@
 - Request:
 ```json
 {
-  "name": "<name>",
   "display_name": "<display name>",
   "desc": "<description>",
 }
