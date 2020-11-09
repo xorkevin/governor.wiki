@@ -2,23 +2,20 @@
 
 ## Link
 
-#### `GET /api/courier/link/:linkid` or `GET /link/:linkid`
+#### `GET /api/courier/link/id/:linkid`
 
 - redirects to the URL the short link points to
 - Response: Status `307`
 
-#### `GET /api/courier/link/:linkid/image` or `GET /link/:linkid/image`
+#### `GET /api/courier/link/id/:linkid/image`
 
 - Get the qr code for the link
 - Response: Status `200`
   - `image/png`
 
-#### `GET /api/courier/link?amount=<amount>&offset=<offset>&asc=<ascending>&creatorid=<creatorid>`
+#### `GET /api/courier/link/c/:creatorid?amount=<amount>&offset=<offset>`
 
 - Get a list of links
-- asc: optional, default false, sorts results in ascending or
-  descending order
-- creatorid: optional, filters the results by creatorid
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
 - Scope: `gov.courier.link:read`
@@ -36,7 +33,7 @@
 }
 ```
 
-#### `POST /api/courier/link`
+#### `POST /api/courier/link/c/:creatorid`
 - Create a new link
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
@@ -55,14 +52,14 @@
 }
 ```
 
-#### `DELETE /api/courier/link/:linkid`
+#### `DELETE /api/courier/link/id/:linkid`
 - Delete a link
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
 - Scope: `gov.courier.link:write`
 - Response: Status `204`
 
-#### `GET /api/courier/brand?amount=<amount>&offset=<offset>`
+#### `GET /api/courier/brand/c/:creatorid?amount=<amount>&offset=<offset>`
 
 - Get a list of link brands
 - Header: `Authorization: Bearer <access token>`
@@ -81,7 +78,7 @@
 }
 ```
 
-#### `GET /api/courier/brand/:brandid/image`
+#### `GET /api/courier/brand/c/:creatorid/id/:brandid/image`
 
 - Get the brand image
 - Header: `Authorization: Bearer <access token>`
@@ -90,7 +87,7 @@
 - Response: Status `200`
   - `image/png`
 
-#### `POST /api/courier/brand`
+#### `POST /api/courier/brand/c/:creatorid`
 - Create a new brand
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
@@ -103,7 +100,7 @@ image: <File(image/png, image/jpeg, image/gif)>
 ```
 - Response: Status `201`
 
-#### `DELETE /api/courier/brand/:brandid`
+#### `DELETE /api/courier/brand/c/:creatorid/id/:brandid`
 - Delete a brand
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by courier
