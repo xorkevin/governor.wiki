@@ -17,7 +17,7 @@
 
 - Get a list of links
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by courier
+  - Only accessible by owner or member
 - Scope: `gov.courier.link:read`
 - Response: Status `200`
 ```json
@@ -36,7 +36,7 @@
 #### `POST /api/courier/link/c/:creatorid`
 - Create a new link
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by courier
+  - Only accessible by owner or member
 - Scope: `gov.courier.link:write`
 - Request
 ```json
@@ -52,10 +52,10 @@
 }
 ```
 
-#### `DELETE /api/courier/link/id/:linkid`
+#### `DELETE /api/courier/link/c/:creatorid/id/:linkid`
 - Delete a link
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by courier
+  - Only accessible by owner or member
 - Scope: `gov.courier.link:write`
 - Response: Status `204`
 
@@ -63,7 +63,7 @@
 
 - Get a list of link brands
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by courier
+  - Only accessible by owner or member
 - Scope: `gov.courier.brand:read`
 - Response: Status `200`
 ```json
@@ -82,7 +82,7 @@
 
 - Get the brand image
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by courier
+  - Only accessible by owner or member
 - Scope: `gov.courier.brand:read`
 - Response: Status `200`
   - `image/png`
@@ -90,7 +90,7 @@
 #### `POST /api/courier/brand/c/:creatorid`
 - Create a new brand
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by courier
+  - Only accessible by owner or member
 - Scope: `gov.courier.brand:write`
 - Request:
 ```
@@ -103,6 +103,6 @@ image: <File(image/png, image/jpeg, image/gif)>
 #### `DELETE /api/courier/brand/c/:creatorid/id/:brandid`
 - Delete a brand
 - Header: `Authorization: Bearer <access token>`
-  - Only accessible by courier
+  - Only accessible by owner or member
 - Scope: `gov.courier.brand:write`
 - Response: Status `204`
