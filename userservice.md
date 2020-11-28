@@ -171,7 +171,7 @@
 }
 ```
 
-#### `GET /api/u/user/roles?amount=<amount>&offset=<offset>`
+#### `GET /api/u/user/roles?prefix=<prefix>&amount=<amount>&offset=<offset>`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
 - Scope: `gov.user.account:read`
@@ -193,7 +193,7 @@
 }
 ```
 
-#### `GET /api/u/user/id/:id/roles?amount=<amount>&offset=<offset>`
+#### `GET /api/u/user/id/:id/roles?prefix=<prefix>&amount=<amount>&offset=<offset>`
 - Response: Status `200`
 ```json
 {
