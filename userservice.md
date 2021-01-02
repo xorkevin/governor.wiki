@@ -220,7 +220,7 @@
 }
 ```
 
-#### `GET /roles/invitation`
+#### `GET /roles/invitation?amount=<amount>&offset=<offset>`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
 - Scope: `gov.user.account:read`
@@ -238,19 +238,19 @@
 }
 ```
 
-#### `POST /roles/invitation/{role}/accept`
+#### `POST /roles/invitation/:role/accept`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
 - Scope: `gov.user.account:write`
 - Response: Status `204`
 
-#### `DELETE /roles/invitation/{role}`
+#### `DELETE /roles/invitation/:role`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by owner
 - Scope: `gov.user.account:write`
 - Response: Status `204`
 
-#### `GET /role/{role}/invitation`
+#### `GET /role/:role/invitation?amount=<amount>&offset=<offset>`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by role mod
 - Scope: `gov.user.admin:read`
@@ -268,7 +268,7 @@
 }
 ```
 
-#### `DELETE /role/{role}/invitation/id/{id}`
+#### `DELETE /role/:role/invitation/id/:id`
 - Header: `Authorization: Bearer <access token>`
   - Only accessible by role mod
 - Scope: `gov.user.admin:write`
