@@ -220,6 +220,60 @@
 }
 ```
 
+#### `GET /roles/invitation`
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
+- Scope: `gov.user.account:read`
+- Response: Status `200`
+```json
+{
+  "invitations": [
+    {
+      "userid": "<userid>",
+      "role": "<role>",
+      "invited_by": "<invited by userid>",
+      "creation_time": "<invitation creation time>",
+    }
+  ]
+}
+```
+
+#### `POST /roles/invitation/{role}/accept`
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
+- Scope: `gov.user.account:write`
+- Response: Status `204`
+
+#### `DELETE /roles/invitation/{role}`
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by owner
+- Scope: `gov.user.account:write`
+- Response: Status `204`
+
+#### `GET /role/{role}/invitation`
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by role mod
+- Scope: `gov.user.admin:read`
+- Response: Status `200`
+```json
+{
+  "invitations": [
+    {
+      "userid": "<userid>",
+      "role": "<role>",
+      "invited_by": "<invited by userid>",
+      "creation_time": "<invitation creation time>",
+    }
+  ]
+}
+```
+
+#### `DELETE /role/{role}/invitation/id/{id}`
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by role mod
+- Scope: `gov.user.admin:write`
+- Response: Status `204`
+
 #### `GET /api/u/user/all?amount=<amount>&offset=<offset>`
 - Get user information
 - Header: `Authorization: Bearer <access token>`
