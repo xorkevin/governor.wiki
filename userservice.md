@@ -466,6 +466,7 @@
     "iat": "<issued time>",
     "sub": "<userid>",
   },
+  "auth_time": "<auth time>",
 }
 ```
 
@@ -490,6 +491,7 @@
     "iat": "<issued time>",
     "sub": "<userid>",
   },
+  "auth_time": "<auth time>",
 }
 ```
 
@@ -514,6 +516,7 @@
     "iat": "<issued time>",
     "sub": "<userid>",
   },
+  "auth_time": "<auth time>",
 }
 ```
 
