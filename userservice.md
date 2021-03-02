@@ -465,8 +465,8 @@
     "exp": "<expiration time>",
     "iat": "<issued time>",
     "sub": "<userid>",
+    "auth_time": "<auth time>",
   },
-  "auth_time": "<auth time>",
 }
 ```
 
@@ -490,8 +490,8 @@
     "exp": "<expiration time>",
     "iat": "<issued time>",
     "sub": "<userid>",
+    "auth_time": "<auth time>",
   },
-  "auth_time": "<auth time>",
 }
 ```
 
@@ -515,8 +515,58 @@
     "exp": "<expiration time>",
     "iat": "<issued time>",
     "sub": "<userid>",
+    "auth_time": "<auth time>",
   },
-  "auth_time": "<auth time>",
+}
+```
+
+#### `POST /api/u/auth/id/:id/exchange`
+- returns a new access token from a refresh token
+- Request:
+```json
+{
+  "refresh_token": "<refresh token>"
+}
+```
+- Response: Status `200`
+```json
+{
+  "valid": "<true if successful>",
+  "refresh": "<true if session refreshed>",
+  "access_token": "<access_token>",
+  "refresh_token": "<refresh token>",
+  "session_token": "<session token>",
+  "claims": {
+    "exp": "<expiration time>",
+    "iat": "<issued time>",
+    "sub": "<userid>",
+    "auth_time": "<auth time>",
+  },
+}
+```
+
+#### `POST /api/u/auth/id/:id/refresh`
+- returns a new refresh token from a refresh token and invalidates the provided one
+- Request:
+```json
+{
+  "refresh_token": "<refresh token>"
+}
+```
+- Response: Status `200`
+```json
+{
+  "valid": "<true if successful>",
+  "refresh": true,
+  "access_token": "<access_token>",
+  "refresh_token": "<refresh_token>",
+  "session_token": "<session token>",
+  "claims": {
+    "exp": "<expiration time>",
+    "iat": "<issued time>",
+    "sub": "<userid>",
+    "auth_time": "<auth time>",
+  },
 }
 ```
 

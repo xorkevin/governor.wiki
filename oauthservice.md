@@ -175,7 +175,8 @@ image: <File(image/png, image/jpeg, image/gif)>
     {
       "client_id": "<client id>",
       "scope": "<space separated scopes>",
-      "time": "<time of auth code request>",
+      "auth_time": "<last auth time>",
+      "access_time": "<last accessed time>",
       "creation_time": "<time of first grant>",
     },
   ],
@@ -192,7 +193,8 @@ image: <File(image/png, image/jpeg, image/gif)>
 {
   "client_id": "<client id>",
   "scope": "<space separated scopes>",
-  "time": "<time of auth code request>",
+  "auth_time": "<last auth time>",
+  "access_time": "<last accessed time>",
   "creation_time": "<time of first grant>",
 }
 ```
