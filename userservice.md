@@ -133,7 +133,8 @@
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
-  "email": "<email>"
+  "email": "<email>",
+  "otp_enabled": "<bool>"
 }
 ```
 
@@ -150,7 +151,8 @@
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
-  "email": "<email>"
+  "email": "<email>",
+  "otp_enabled": "<bool>"
 }
 ```
 
@@ -167,7 +169,8 @@
   "first_name": "<first name>",
   "last_name": "<last name>",
   "creation_time": "<user creation time>",
-  "email": "<email>"
+  "email": "<email>",
+  "otp_enabled": "<bool>"
 }
 ```
 
