@@ -405,6 +405,47 @@
 ```
 - Response: Status `204`
 
+#### `PUT /api/u/user/otp`
+- enable otp 2fa
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Scope: `gov.user.account:write`
+- Request:
+```json
+{
+  "alg": "<one of SHA1, SHA256, or SHA512>",
+  "digits": "<one of 6 or 8>"
+}
+```
+- Response: Status `204`
+
+#### `PUT /api/u/user/otp/verify`
+- verifies the new otp secret
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Scope: `gov.user.account:write`
+- Request:
+```json
+{
+  "code": "<otp code>"
+}
+```
+- Response: Status `204`
+
+#### `DELETE /api/u/user/otp`
+- removes otp 2fa
+- Header: `Authorization: Bearer <access token>`
+  - Only accessible by the owner
+- Scope: `gov.user.account:write`
+- Request:
+```json
+{
+  "code": "<otp code>",
+  "backup": "<or optionally provide backup code>"
+}
+```
+- Response: Status `204`
+
 #### `PUT /api/u/user/password`
 - updates the user password
 - Header: `Authorization: Bearer <access token>`
