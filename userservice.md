@@ -417,7 +417,13 @@
   "digits": "<one of 6 or 8>"
 }
 ```
-- Response: Status `204`
+- Response: Status `200`
+```json
+{
+  "uri": "<qr code key uri>",
+  "backup": "<backup code>"
+}
+```
 
 #### `PUT /api/u/user/otp/verify`
 - verifies the new otp secret
