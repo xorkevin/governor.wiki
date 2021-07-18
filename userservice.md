@@ -421,7 +421,8 @@
 ```json
 {
   "uri": "<qr code key uri>",
-  "backup": "<backup code>"
+  "backup": "<backup code>",
+  "password": "<password>"
 }
 ```
 
@@ -447,7 +448,8 @@
 ```json
 {
   "code": "<otp code>",
-  "backup": "<or optionally provide backup code>"
+  "backup": "<or optionally provide backup code>",
+  "password": "<password>"
 }
 ```
 - Response: Status `204`
